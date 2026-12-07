@@ -485,3 +485,6 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Local build notes for my own review, not part of the repo
+docs/PROGRESS.md
