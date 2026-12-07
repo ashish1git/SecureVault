@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SecureVault.Api.Auth;
 using SecureVault.Api.Dtos;
+using SecureVault.Api.Services;
 using SecureVault.Core.Data;
 
 namespace SecureVault.Api.Controllers;
@@ -13,11 +14,13 @@ public class AuthController : ControllerBase
 {
     private readonly SecureVaultDbContext _db;
     private readonly ITokenService _tokens;
+    private readonly IAuditService _audit;
 
-    public AuthController(SecureVaultDbContext db, ITokenService tokens)
+    public AuthController(SecureVaultDbContext db, ITokenService tokens, IAuditService audit)
     {
         _db = db;
         _tokens = tokens;
+        _audit = audit;
     }
 
     [HttpPost("login")]
@@ -27,7 +30,15 @@ public class AuthController : ControllerBase
 
         // Same error for unknown user and wrong password, so attackers can't tell which usernames exist
         if (user is null || !BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
+        {
+            // The attempted username is logged, never the password
+            var attempted = request.Username.Length > 100 ? request.Username[..100] : request.Username;
+            await _audit.LogAsync(user?.Id, AuditActions.LoginFailed, "User", user?.Id,
+                $"Failed login for username '{attempted}'.");
             return Unauthorized(new { message = "Invalid username or password" });
+        }
+
+        await _audit.LogAsync(user.Id, AuditActions.LoginSuccess, "User", user.Id, $"User '{user.Username}' logged in.");
 
         var (token, expiresAt) = _tokens.CreateToken(user);
         return new LoginResponse(token, expiresAt, user.Username, user.Role.ToString());

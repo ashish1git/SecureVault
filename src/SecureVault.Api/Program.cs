@@ -5,6 +5,7 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using SecureVault.Api.Auth;
 using SecureVault.Api.Data;
+using SecureVault.Api.Infrastructure;
 using SecureVault.Api.Services;
 using SecureVault.Core.Data;
 using SecureVault.Core.Security;
@@ -27,7 +28,13 @@ byte[] cryptoKey;
 try { cryptoKey = Convert.FromBase64String(cryptoKeyB64); }
 catch (FormatException) { throw new InvalidOperationException("Crypto:Key must be valid base64."); }
 builder.Services.AddSingleton<ICryptoService>(new AesGcmCryptoService(cryptoKey)); // validates length = 32 bytes
+builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IAccessPolicy, AccessPolicy>();
+builder.Services.AddScoped<IAuditService, AuditService>();
+builder.Services.AddScoped<IAccessRequestService, AccessRequestService>();
+
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
 var jwt = builder.Configuration.GetSection(JwtSettings.SectionName).Get<JwtSettings>()
           ?? throw new InvalidOperationException("Jwt settings are missing. Set them with dotnet user-secrets.");
@@ -73,6 +80,9 @@ builder.Services.AddSwaggerGen(c =>
 });
 
 var app = builder.Build();
+
+app.UseExceptionHandler(); // first, so it wraps everything below
+app.UseStatusCodePages();  // empty 401/403/404 responses also become ProblemDetails JSON
 
 if (app.Environment.IsDevelopment())
 {
