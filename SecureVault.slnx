@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SecureVault.Api/SecureVault.Api.csproj" />
+    <Project Path="src/SecureVault.Core/SecureVault.Core.csproj" />
+    <Project Path="src/SecureVault.WinForms/SecureVault.WinForms.csproj" />
+    <Project Path="src/SecureVault.Worker/SecureVault.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SecureVault.Tests/SecureVault.Tests.csproj" />
+  </Folder>
+</Solution>

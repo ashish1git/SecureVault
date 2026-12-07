@@ -1,0 +1,11 @@
+@SecureVault.Api_HostAddress = http://localhost:5130
+
+GET {{SecureVault.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{SecureVault.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
