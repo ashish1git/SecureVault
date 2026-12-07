@@ -102,3 +102,6 @@ app.UseAuthorization();  // are you allowed?
 app.MapControllers();
 
 app.Run();
+
+// Lets the integration tests (WebApplicationFactory<Program>) see the entry point of this top-level-statements file
+public partial class Program { }
