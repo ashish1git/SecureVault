@@ -5,7 +5,9 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using SecureVault.Api.Auth;
 using SecureVault.Api.Data;
+using SecureVault.Api.Services;
 using SecureVault.Core.Data;
+using SecureVault.Core.Security;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,6 +19,15 @@ builder.Services.AddDbContext<SecureVaultDbContext>(options =>
 
 builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection(JwtSettings.SectionName));
 builder.Services.AddScoped<ITokenService, TokenService>();
+
+// AES-256 key (base64) from user-secrets. Generate one with: openssl rand -base64 32
+var cryptoKeyB64 = builder.Configuration["Crypto:Key"]
+    ?? throw new InvalidOperationException("Crypto:Key is missing. Set it with dotnet user-secrets.");
+byte[] cryptoKey;
+try { cryptoKey = Convert.FromBase64String(cryptoKeyB64); }
+catch (FormatException) { throw new InvalidOperationException("Crypto:Key must be valid base64."); }
+builder.Services.AddSingleton<ICryptoService>(new AesGcmCryptoService(cryptoKey)); // validates length = 32 bytes
+builder.Services.AddScoped<IAccessPolicy, AccessPolicy>();
 
 var jwt = builder.Configuration.GetSection(JwtSettings.SectionName).Get<JwtSettings>()
           ?? throw new InvalidOperationException("Jwt settings are missing. Set them with dotnet user-secrets.");
