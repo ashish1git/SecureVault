@@ -63,7 +63,7 @@ C# on **.NET 11** (SDK 11.0.100), ASP.NET Core Web API, Entity Framework Core 11
 - **.NET SDK 11.0.100** (check with `dotnet --version`). The projects target `net11.0` (WinForms: `net11.0-windows`).
 - **Windows** to build and run the whole solution, because the WinForms project is Windows-only. The API, Worker and tests are cross-platform code, but this project was only built and tested on Windows 11.
 - **Docker Desktop** (for SQL Server), or any SQL Server 2019+ you can reach.
-- The EF tool: `dotnet tool install --global dotnet-ef`
+- The EF tool: `dotnet tool install --global dotnet-ef`. **Open a new terminal afterwards**: an already open terminal does not see the tool until its PATH is refreshed (`dotnet ef` would say "command not found").
 
 ## Setup
 
