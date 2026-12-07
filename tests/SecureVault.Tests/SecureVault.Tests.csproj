@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
@@ -23,6 +23,11 @@
     <ProjectReference Include="..\..\src\SecureVault.Api\SecureVault.Api.csproj" />
     <ProjectReference Include="..\..\src\SecureVault.Core\SecureVault.Core.csproj" />
     <ProjectReference Include="..\..\src\SecureVault.Worker\SecureVault.Worker.csproj" />
+  </ItemGroup>
+
+  <!-- ApiClient has no WinForms code, so the test project compiles it directly instead of referencing the Windows-only project -->
+  <ItemGroup>
+    <Compile Include="..\..\src\SecureVault.WinForms\Api\*.cs" Link="WinFormsApi\%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>
