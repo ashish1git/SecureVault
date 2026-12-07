@@ -1,4 +1,4 @@
-namespace SecureVault.Api.Services;
+namespace SecureVault.Core.Auditing;
 
 public static class AuditActions
 {
@@ -10,6 +10,7 @@ public static class AuditActions
     public const string RequestCreated = "RequestCreated";
     public const string RequestApproved = "RequestApproved";
     public const string RequestRejected = "RequestRejected";
+    public const string AccessExpired = "AccessExpired";
     public const string ApprovalDenied = "ApprovalDenied";
     public const string RevealAllowed = "RevealAllowed";
     public const string RevealDenied = "RevealDenied";

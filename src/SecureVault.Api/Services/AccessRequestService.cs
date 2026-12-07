@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using SecureVault.Api.Dtos;
+using SecureVault.Core.Auditing;
 using SecureVault.Core.Data;
 using SecureVault.Core.Entities;
 using SecureVault.Core.Enums;

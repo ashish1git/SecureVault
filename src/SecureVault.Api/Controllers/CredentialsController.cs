@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using SecureVault.Api.Auth;
 using SecureVault.Api.Dtos;
 using SecureVault.Api.Services;
+using SecureVault.Core.Auditing;
 using SecureVault.Core.Data;
 using SecureVault.Core.Entities;
 using SecureVault.Core.Security;
