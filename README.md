@@ -54,6 +54,22 @@ flowchart LR
 - **WinForms client**: login, vault grid, request access, reveal (shown for 10 seconds), approvals tab for approvers.
 - Consistent **ProblemDetails** JSON errors.
 
+## Screenshots
+
+Captured from the running application (local Development setup, demo data).
+
+**Swagger UI**: every endpoint, with the Authorize button for the JWT.
+
+<img src="screenshots/swagger.png" alt="Swagger UI listing the SecureVault endpoints" width="700">
+
+**WinForms client**: after approval, Reveal shows the password and the dialog closes itself after 10 seconds.
+
+<img src="screenshots/winforms-reveal.png" alt="WinForms reveal dialog with a 10 second countdown" width="420">
+
+**Audit log**: `GET /api/audit` as admin. The newest entries show the approval and the reveal, with user, details and IP.
+
+<img src="screenshots/audit-log.png" alt="Audit log response in Swagger showing RevealAllowed and RequestApproved entries" width="700">
+
 ## Tech stack
 
 C# on **.NET 11** (SDK 11.0.100), ASP.NET Core Web API, Entity Framework Core 11 + SQL Server 2022, JWT Bearer authentication, BCrypt.Net-Next, Swashbuckle (Swagger), .NET Worker Service (`UseWindowsService`), Windows Forms, xUnit with `WebApplicationFactory` and EF Core InMemory.
